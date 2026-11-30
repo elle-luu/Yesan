@@ -18,10 +18,11 @@ public class MainFrame extends JFrame {
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        mainPanel.add(new LoginPanel(), "LOGIN");
+        mainPanel.add(new LoginPanel(), "LOG-IN");
+        mainPanel.add(new RegisterPanel(), "SIGN-IN");
 
         add(mainPanel);
-        cardLayout.show(mainPanel, "LOGIN");
+        cardLayout.show(mainPanel, "LOG-IN");
         setVisible(true);
 
     }
