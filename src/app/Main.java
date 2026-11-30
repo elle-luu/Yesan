@@ -1,0 +1,11 @@
+package app;
+import javax.swing.SwingUtilities;
+import ui.LoginFrame;   //import log in frame
+
+public class Main{
+    public static void main(String[] args)  {
+        SwingUtilities.invokeLater(() -> {
+            new LoginFrame();
+        });
+    }
+}
