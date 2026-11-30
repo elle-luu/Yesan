@@ -6,26 +6,30 @@ import java.awt.*;
 
 
 
-public class LoginFrame extends JFrame {
+public class LoginPanel extends JPanel {
 
-    public LoginFrame (){
+    public LoginPanel(){
 //main window
-        setTitle("Yesan");  //sets title of the window
+       /* setTitle("Yesan");  //sets title of the window CHANGE FONTS!!!!!!
         setSize(900, 600); //size of window
+        setMinimumSize(new Dimension(900, 600));
+        setResizable(true);
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //CLoses window
 
-        setLocationRelativeTo(null);
+        setLocationRelativeTo(null);*/
+
+
 //main panel
-        JPanel mainPanel = new JPanel(new BorderLayout()); //creates a new panel using border layout
-        mainPanel.setBackground(ColorPalette.LILAC);
+        setLayout(new BorderLayout());
+        setBackground(ColorPalette.LILAC);
 
 
         JPanel header = new JPanel(new FlowLayout(FlowLayout.CENTER)); //creates a new panel using flow layout
              header.setBackground(ColorPalette.BLUSH);
 
         JLabel logo = new JLabel("Yesan");
-        logo.setFont(new Font("Arial", Font.BOLD, 40));  //Font family, style and size
+        logo.setFont(new Font("Arial", Font.BOLD, 40));  //Font family, style and size CHNAGE FONTDD!!!!
 
         logo.setForeground(ColorPalette.SAGE);
 
@@ -33,13 +37,15 @@ public class LoginFrame extends JFrame {
 
 // LOGIN/SIN IN form
 
-         JPanel formPanel = new JPanel(new GridLayout(0,1,10,10));
-         formPanel.setPreferredSize(new Dimension(350, 300));
-         formPanel.setBackground(Color.WHITE);
-         formPanel.setBorder(BorderFactory.createEmptyBorder(25,30,25,30));
+         JPanel formPanel = new JPanel(new GridLayout(0, 1, 10, 10));
+
+        // formPanel.setPreferredSize(new Dimension(350, 420));
+
+        formPanel.setBackground(Color.WHITE);
+         formPanel.setBorder(BorderFactory.createEmptyBorder(20,25,20,25));
 
          JLabel welcome = new JLabel("Welcome to Yesan Budgeting App!!");
-         welcome.setFont(new Font("Fredoka", Font.ITALIC, 25));
+         welcome.setFont(new Font("Fredoka", Font.ITALIC, 25));  //CHANGE FONTSSS!!!!!
 
          JLabel emailLabel = new JLabel ("Email Address: ");
          JTextField emailField = new JTextField();  // accepts user input
@@ -65,17 +71,13 @@ public class LoginFrame extends JFrame {
 
         //put the whole form in the center of the window
 
-        JPanel centerPlane = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 50));
+        JPanel centerPlane = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 30));
                  centerPlane.setBackground(ColorPalette.LILAC);
                  centerPlane.add(formPanel);
 
 
-                 mainPanel.add(header, BorderLayout.NORTH);
-                 mainPanel.add(centerPlane, BorderLayout.CENTER);
-
-                 add(mainPanel);
-
-setVisible(true);
+                 add(header, BorderLayout.NORTH);
+                 add(centerPlane, BorderLayout.CENTER);
 
     }
 }
