@@ -89,7 +89,7 @@ public class RegisterPanel extends JPanel{
         );
         loginLabel.addMouseListener(new java.awt.event.MouseAdapter(){
             public void mouseClicked(java.awt.event.MouseEvent e){
-                mainFrame.showScreen("LOGIN");
+                mainFrame.showScreen("LOG-IN");
             }
 
         });

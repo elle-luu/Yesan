@@ -55,9 +55,10 @@ public class ForgotPasswordPanel extends JPanel {
 
           loginLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
           loginLabel.addMouseListener(new java.awt.event.MouseAdapter(){
-              public void mouseCLicked(java.awt.event.MouseEvent e){
-                  mainFrame.showScreen("LOG_IN");
+              public void mouseClicked(java.awt.event.MouseEvent e){
+                  mainFrame.showScreen("LOG-IN");
               }
+
           });
 
 

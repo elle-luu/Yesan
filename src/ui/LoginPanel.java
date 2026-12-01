@@ -8,7 +8,7 @@ import java.awt.*;
 
 public class LoginPanel extends JPanel {
 
-    public LoginPanel(){
+    public LoginPanel(MainFrame mainframe){
 //main window
        /* setTitle("Yesan");  //sets title of the window CHANGE FONTS!!!!!!
         setSize(900, 600); //size of window
@@ -53,11 +53,34 @@ public class LoginPanel extends JPanel {
          JLabel passwordLabel = new JLabel("Password: ");  // accepts user input
          JPasswordField passwordField = new JPasswordField();  // accepts user password
 
+        JLabel forgotPasswordLabel = new JLabel("Forgot Password? click here");
+        forgotPasswordLabel.setHorizontalAlignment(JLabel.CENTER);
+        // click listener for forgot password
+
+        forgotPasswordLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        forgotPasswordLabel.addMouseListener(new java.awt.event.MouseAdapter(){
+            public void mouseClicked(java.awt.event.MouseEvent e){
+                mainframe.showScreen("FORGOT PASSWORD");
+            }
+
+        });
+
         JButton loginBTN = new JButton("Log In");
         loginBTN.setBackground(ColorPalette.SAGE);
 
         JLabel registerLabel = new JLabel("No account? Create new account");
         registerLabel.setHorizontalAlignment(JLabel.CENTER);
+        //click listener for register label
+
+        registerLabel.setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+        );
+
+        registerLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                mainframe.showScreen("SIGN-IN");
+            }
+        });
 
         //add components to the form
 
@@ -66,6 +89,7 @@ public class LoginPanel extends JPanel {
         formPanel.add(emailField);
         formPanel.add(passwordLabel);
         formPanel.add(passwordField);
+        formPanel.add(forgotPasswordLabel);
         formPanel.add(loginBTN);
         formPanel.add(registerLabel);
 

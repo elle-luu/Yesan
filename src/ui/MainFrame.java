@@ -15,14 +15,19 @@ public class MainFrame extends JFrame {
 
         setLocationRelativeTo(null);
 
+
+
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        mainPanel.add(new LoginPanel(), "LOG-IN");
-        mainPanel.add(new RegisterPanel(), "SIGN-IN");
+// other screens are added here
+        mainPanel.add(new LoginPanel(this), "LOG-IN");
+        mainPanel.add(new RegisterPanel(this), "SIGN-IN");
+        mainPanel.add(new ForgotPasswordPanel(this), "FORGOT PASSWORD");
 
         add(mainPanel);
         cardLayout.show(mainPanel, "LOG-IN");
+
         setVisible(true);
 
     }
