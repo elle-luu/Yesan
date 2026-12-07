@@ -5,6 +5,7 @@ import java.awt.*;
 public class MainFrame extends JFrame {
     private CardLayout cardLayout;
     private JPanel mainPanel;
+    
 
     public MainFrame(){
         setTitle("Yesan");
