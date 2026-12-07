@@ -71,7 +71,6 @@ public class TransactionsPanel extends JPanel {
         content.add(Box.createVerticalStrut(12));
 
 
-        content.add(Box.createVerticalStrut(12));
         // another transaction(Placeholders)
         content.add(createTransactionCard(
                 "Allowance",
@@ -81,6 +80,15 @@ public class TransactionsPanel extends JPanel {
                 ColorPalette.SAGE
         ));
 
+//NEW TRANSACTION BTN
+        JButton addTransactionBTN = new JButton("New Transaction");
+        addTransactionBTN.setFont(new Font("Press 2P", Font.BOLD, 14));
+        addTransactionBTN.setFocusPainted(false);
+
+        content.add(Box.createVerticalStrut(10));
+        content.add(addTransactionBTN);
+
+        addTransactionBTN.addActionListener(e -> showTransactionForm());
         return content;
     }
 
@@ -148,5 +156,48 @@ public class TransactionsPanel extends JPanel {
 
         return card;
 
+    }
+
+    //TRANSACTION FORM
+    private void showTransactionForm(){
+        JTextField descriptionField = new JTextField(15);
+        JTextField amountField = new JTextField(15);
+
+        String[] types = {"Expense", "Income"};
+
+        JComboBox<String> typeBox = new JComboBox<>(types);  //JComboBoc Creates a dropdown menu containing Strngs with options expense & income
+
+        String[] categories ={"Food", "Transport", "Education", "Entertainment","Shopping", "Other"};
+
+        JComboBox<String> categoryBox = new JComboBox<>(categories);
+
+        JPanel form = new JPanel(new GridLayout(0, 2, 10, 10));
+
+        form.add(new JLabel("Transaction Type: "));
+        form.add(typeBox);
+
+        form.add(new JLabel("Category: "));
+        form.add(categoryBox);
+
+        form.add(new JLabel("Description: "));
+        form.add(descriptionField);
+
+        form.add(new JLabel("Amount(GHS): "));
+        form.add(amountField);
+
+        int result = JOptionPane.showConfirmDialog(  //JOptionPane Displays ready-made dialog windows
+                this,
+                form,
+                "Add Neww Transaction",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+                );
+
+        if(result == JOptionPane.OK_OPTION){
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Transaction form submitted! Saving will be implemented later."
+                   );
+        }
     }
 }
