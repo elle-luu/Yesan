@@ -5,21 +5,27 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
+import components.BackgroundPanel;
 import components.SidebarPanel;
 
 public class DashboardPanel extends JPanel {
 
-    public DashboardPanel() {
 
+
+    public DashboardPanel() {
+//BACKGROUND
+        BackgroundPanel bg = new BackgroundPanel("src/assets/sageBG.jpg");
+        bg.setLayout(new BorderLayout(20, 20));
+        bg.setBorder(new EmptyBorder(25, 25, 25, 25));
+
+
+//DASHBORD PANEL
         setLayout(new BorderLayout(20, 20));
 
-        setBackground(ColorPalette.BLUSH);
-
-        setBorder(new EmptyBorder(25, 25, 25, 25));
-
-        add(new SidebarPanel(), BorderLayout.WEST);
-        add(createHeader(), BorderLayout.NORTH);
-        add(createMainContent(), BorderLayout.CENTER);
+        add(bg, BorderLayout.CENTER);
+        bg.add(new SidebarPanel(), BorderLayout.WEST);
+       bg.add(createHeader(), BorderLayout.NORTH);
+        bg.add(createMainContent(), BorderLayout.CENTER);
     }
 
     // HEADER

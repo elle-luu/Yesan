@@ -29,10 +29,10 @@ public class TransactionsPanel extends JPanel {
         header.setOpaque(false);
 
         JLabel title = new JLabel("Transactions");
-        title.setFont(new Font("Fredoka", Font.BOLD, 22));
+        title.setFont(new Font("Fredoka", Font.BOLD, 28));
 
         JLabel subtitle = new JLabel("Keep track of where your money goes.");
-        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 15));
 
         header.add(title);
         header.add(Box.createVerticalStrut(10));
@@ -58,7 +58,7 @@ public class TransactionsPanel extends JPanel {
                 ColorPalette.SAGE
         ));
 
-        content.add(Box.createVerticalStrut(12));
+        content.add(Box.createVerticalStrut(15));
 
         // another transaction(Placeholders)
         content.add(createTransactionCard(
@@ -68,7 +68,7 @@ public class TransactionsPanel extends JPanel {
                 "GHS 40.00",
                 ColorPalette.SAGE
         ));
-        content.add(Box.createVerticalStrut(12));
+        content.add(Box.createVerticalStrut(15));
 
 
         // another transaction(Placeholders)
@@ -82,7 +82,7 @@ public class TransactionsPanel extends JPanel {
 
 //NEW TRANSACTION BTN
         JButton addTransactionBTN = new JButton("New Transaction");
-        addTransactionBTN.setFont(new Font("Press 2P", Font.BOLD, 14));
+        addTransactionBTN.setFont(new Font("Press Start 2P", Font.BOLD, 14));
         addTransactionBTN.setFocusPainted(false);
 
         content.add(Box.createVerticalStrut(10));
